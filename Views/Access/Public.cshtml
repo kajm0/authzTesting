@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Page Publique";
+}
+
+<div class="animate-fade-in">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0"><i class="fas fa-globe me-2"></i>Page Publique</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle me-2"></i><strong>Accès autorisé</strong>
+            </div>
+            <p class="lead">@ViewData["Message"]</p>
+            <p>Cette page est accessible à tous les visiteurs, même sans authentification.</p>
+            <div class="mt-4">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home me-1"></i>Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

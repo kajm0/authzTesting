@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Page Authentifiée";
+}
+
+<div class="animate-fade-in">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0"><i class="fas fa-user me-2"></i>Page Authentifiée</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i><strong>Authentification requise</strong>
+            </div>
+            <p class="lead">@ViewData["Message"]</p>
+            <p>Cette page nécessite une authentification. Vous devez être connecté pour y accéder.</p>
+            <div class="mt-4">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home me-1"></i>Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

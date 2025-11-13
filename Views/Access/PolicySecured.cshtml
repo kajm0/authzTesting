@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Policy Secured Data";
+}
+
+<div class="animate-fade-in">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0"><i class="fas fa-lock me-2"></i>Page Policy Secured</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-danger">
+                <i class="fas fa-certificate me-2"></i><strong>Protection par Policy basée sur les Claims</strong>
+            </div>
+            <p class="lead">@ViewData["Message"]</p>
+            <p>Cette page est protégée par une Policy basée sur les Claims. Seuls les utilisateurs avec le Claim <strong>'Anciennete' = '25'</strong> peuvent y accéder.</p>
+            <div class="mt-4">
+                <div class="card bg-light">
+                    <div class="card-body">
+                        <h5><i class="fas fa-info-circle me-2 text-primary"></i>Critères d'accès :</h5>
+                        <ul class="mb-0">
+                            <li>Le Claim <code>Anciennete</code> doit exister</li>
+                            <li>La valeur du Claim <code>Anciennete</code> doit être égale à <code>25</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home me-1"></i>Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

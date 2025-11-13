@@ -1,0 +1,73 @@
+@page
+@model AuthZ_Testing_Platform.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Se connecter";
+}
+
+<div class="animate-fade-in">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header text-center">
+                    <h2 class="mb-0"><i class="fas fa-sign-in-alt me-2"></i>Connexion</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form id="account" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="Email" />
+                            <label asp-for="Input.Email"><i class="fas fa-envelope me-2"></i>Email</label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="Mot de passe" />
+                            <label asp-for="Input.Password"><i class="fas fa-key me-2"></i>Mot de passe</label>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" asp-for="Input.RememberMe" />
+                            <label class="form-check-label" asp-for="Input.RememberMe">
+                                <i class="fas fa-check-square me-1"></i>@Html.DisplayNameFor(m => m.Input.RememberMe)
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button id="login-submit" type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-info-circle me-2 text-primary"></i>Comptes de test disponibles</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="account-card admin">
+                                <h6><i class="fas fa-user-shield me-2"></i>Administrateur</h6>
+                                <p class="mb-1 small"><i class="fas fa-envelope me-1"></i><strong>Email :</strong> admin@test.com</p>
+                                <p class="mb-0 small"><i class="fas fa-key me-1"></i><strong>Mot de passe :</strong> SecureP@ssword123!</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="account-card">
+                                <h6><i class="fas fa-user me-2"></i>Utilisateur Standard</h6>
+                                <p class="mb-1 small"><i class="fas fa-envelope me-1"></i><strong>Email :</strong> user@test.com</p>
+                                <p class="mb-0 small"><i class="fas fa-key me-1"></i><strong>Mot de passe :</strong> UserP@ssword456!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
